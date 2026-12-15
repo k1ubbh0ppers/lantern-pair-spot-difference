@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Pair — Spot the Difference</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header id="hud">
+    <div id="brand">
+      <div id="brand-mark" aria-hidden="true"><span class="lamp left"></span><span class="lamp right"></span></div>
+      <div>
+        <h1>Lantern Pair</h1>
+        <p id="scene-name">Spot the Difference</p>
+      </div>
+    </div>
+    <div id="remain-box" title="Differences still hiding">
+      <span id="remain-num">8</span>
+      <span id="remain-label">still hiding</span>
+    </div>
+    <div id="stats">
+      <div class="stat"><label>Score</label><strong id="score">0</strong></div>
+      <div class="stat"><label>Combo</label><strong id="combo">×1</strong></div>
+      <div class="stat"><label>Time</label><strong id="clock">2:00</strong></div>
+      <div class="stat"><label>Found</label><strong id="found-count">0 / 8</strong></div>
+    </div>
+    <div id="hud-buttons">
+      <button id="hint-btn" type="button">Hint <span id="hint-count">3</span></button>
+      <button id="pause-btn" type="button">Pause</button>
+      <button id="sound-btn" type="button" aria-label="Toggle sound">Sound on</button>
+      <button id="menu-btn" type="button">Atlas</button>
+    </div>
+  </header>
+
+  <div id="progress-row">
+    <div id="pips" aria-label="Difference progress"></div>
+    <div id="message" role="status">Two pictures, one secret list. Click anything that changed.</div>
+    <div id="diff-chip">Normal · 8 differences</div>
+  </div>
+
+  <main id="stage">
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag">Original</span><span class="panel-sub">study this one</span></figcaption>
+      <canvas id="panel-a" width="1120" height="840"></canvas>
+    </figure>
+    <div id="versus" aria-hidden="true">vs</div>
+    <figure class="panel-wrap">
+      <figcaption><span class="panel-tag alt">Twin</span><span class="panel-sub">what changed?</span></figcaption>
+      <canvas id="panel-b" width="1120" height="840"></canvas>
+    </figure>
+    <div id="floaters" aria-hidden="true"></div>
+
+    <section id="menu" class="overlay">
+      <div class="menu-card">
+        <div class="menu-head">
+          <div>
+            <h2>Choose a scene</h2>
+            <p>Eight painted places, each hiding a fresh set of changes. Find them all before the lanterns dim.</p>
+          </div>
+          <div id="total-stars">★ 0 / 24</div>
+        </div>
+        <div id="difficulty-row" role="group" aria-label="Difficulty">
+          <button type="button" data-diff="easy">Easy · 5</button>
+          <button type="button" data-diff="normal" class="active">Normal · 8</button>
+          <button type="button" data-diff="hard">Hard · 12</button>
+          <button type="button" data-diff="expert">Expert · 15</button>
+        </div>
+        <div id="theme-grid"></div>
+        <div id="menu-foot">
+          <div id="achievements"></div>
+          <p class="keys">Mouse: click a change &nbsp;·&nbsp; Arrows + Space: keyboard hunt &nbsp;·&nbsp; H hint &nbsp;·&nbsp; P pause &nbsp;·&nbsp; Wrong clicks cost 5 seconds</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pause" class="overlay hidden">
+      <div class="small-card">
+        <h2>Paused</h2>
+        <p>The twin pictures are covered. No peeking, no timer.</p>
+        <button id="resume-btn" type="button" class="primary">Keep hunting</button>
+        <button id="quit-btn" type="button">Back to atlas</button>
+      </div>
+    </section>
+
+    <section id="result" class="overlay hidden">
+      <div class="small-card">
+        <div id="result-stars">★★★</div>
+        <h2 id="result-title">Every change found</h2>
+        <p id="result-line"></p>
+        <div id="result-grid"></div>
+        <button id="next-btn" type="button" class="primary">Next scene</button>
+        <button id="again-btn" type="button">Replay this scene</button>
+        <button id="result-menu-btn" type="button">Atlas</button>
+      </div>
+    </section>
+  </main>
+
+  <footer id="foot">
+    <span>Finds ring both pictures at once. Chains build your combo multiplier; a wrong click breaks it and burns 5 seconds.</span>
+    <span id="level-chip">Scene 1 of 8</span>
+  </footer>
+</div>
+<script type="module" src="js/game.js"></script>
+</body>
+</html>
